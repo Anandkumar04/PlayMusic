@@ -1,0 +1,352 @@
+:root {
+    /* Color Palette */
+    --bg-dark: #0f172a; /* Slate 900 */
+    --bg-darker: #020617; /* Slate 950 */
+    --primary: #8b5cf6; /* Violet 500 */
+    --primary-light: #a78bfa; /* Violet 400 */
+    --accent: #ec4899; /* Pink 500 */
+    --text-main: #f8fafc; /* Slate 50 */
+    --text-muted: #94a3b8; /* Slate 400 */
+    
+    /* Glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    
+    /* Keyboard */
+    --white-key: #ffffff;
+    --white-key-active: #e2e8f0;
+    --black-key: #1e293b;
+    --black-key-active: #0f172a;
+    --key-shadow: rgba(0, 0, 0, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.15), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(236, 72, 153, 0.15), transparent 25%);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+/* Typography & Headers */
+header {
+    text-align: center;
+    padding: 2rem;
+    border-radius: 20px;
+}
+
+.gradient-text {
+    font-size: 3.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.glass-header {
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+    border-radius: 24px;
+}
+
+/* Controls Section */
+.controls-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.control-group label {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.custom-select {
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: var(--bg-darker);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.custom-select:focus {
+    border-color: var(--primary);
+}
+
+/* Toggle Switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--bg-darker);
+    transition: .4s;
+    border: 1px solid var(--glass-border);
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 3px;
+    background-color: var(--text-muted);
+    transition: .4s;
+}
+
+input:checked + .slider {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+input:focus + .slider {
+    box-shadow: 0 0 1px var(--primary);
+}
+
+input:checked + .slider:before {
+    transform: translateX(20px);
+    background-color: white;
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* Piano Keyboard */
+.piano-container {
+    display: flex;
+    justify-content: center;
+    padding: 3rem 0;
+    perspective: 1000px; /* For 3D effect if desired later */
+}
+
+.piano {
+    display: flex;
+    list-style: none;
+    background: var(--bg-darker);
+    padding: 15px;
+    border-radius: 20px;
+    box-shadow: 
+        0 20px 50px rgba(0,0,0,0.5),
+        inset 0 2px 2px rgba(255,255,255,0.1),
+        inset 0 -2px 5px rgba(0,0,0,0.5);
+    position: relative;
+}
+
+.key {
+    position: relative;
+    cursor: pointer;
+    border-radius: 0 0 5px 5px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 20px;
+    font-weight: 600;
+    user-select: none;
+    transition: all 0.1s ease;
+}
+
+.key span {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    pointer-events: none; /* Prevents text selection issues */
+}
+
+/* White Keys */
+.white {
+    width: 60px;
+    height: 250px;
+    background: linear-gradient(to bottom, #fff 0%, #f4f4f4 100%);
+    border: 1px solid #ccc;
+    color: #333;
+    z-index: 1;
+    margin: 0 1px;
+    box-shadow: 0 4px 4px rgba(0,0,0,0.2);
+}
+
+.white:active, .white.active {
+    background: var(--white-key-active);
+    transform: translateY(2px);
+    box-shadow: 0 2px 2px rgba(0,0,0,0.2);
+}
+
+.white span {
+    color: #cbd5e1; /* Slate 300, barely visible */
+    transition: color 0.3s;
+}
+
+/* Black Keys */
+.black {
+    width: 40px;
+    height: 160px;
+    background: linear-gradient(to bottom, #333 0%, #000 100%);
+    border: 1px solid #000;
+    color: white;
+    z-index: 2;
+    margin: 0 -20px; /* Overlap white keys */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+}
+
+.black:active, .black.active {
+    background: linear-gradient(to bottom, #222 0%, #000 100%);
+    transform: translateY(2px) scaleX(0.98);
+    box-shadow: 0 2px 3px rgba(0,0,0,0.5);
+}
+
+.black span {
+    color: #475569; /* Slate 600 */
+    padding-bottom: 10px;
+}
+
+/* Hide Labels Class */
+.hide-labels .key span {
+    opacity: 0;
+}
+
+/* Theory Section */
+.theory-section {
+    margin-top: 2rem;
+}
+
+.theory-section h2 {
+    margin-bottom: 1.5rem;
+    color: var(--primary-light);
+    font-size: 1.8rem;
+}
+
+.theory-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.theory-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.theory-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(139, 92, 246, 0.1);
+    border-color: rgba(139, 92, 246, 0.3);
+}
+
+.theory-card h3 {
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.theory-card .notes {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+}
+
+.theory-card ul {
+    list-style-type: none;
+}
+
+.theory-card ul li {
+    margin-bottom: 0.5rem;
+    color: var(--text-muted);
+}
+.theory-card ul li strong {
+    color: var(--primary-light);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+    .piano-container {
+        overflow-x: auto;
+        padding-bottom: 1rem;
+        justify-content: flex-start; /* Allows scrolling if it overflows */
+    }
+    .piano {
+        margin: 0 auto;
+    }
+}

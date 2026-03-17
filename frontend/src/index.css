@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  body {
+    @apply font-outfit bg-dark text-slate-50 min-h-screen flex justify-center items-center;
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.15), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(236, 72, 153, 0.15), transparent 25%);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-8 shadow-[0_8px_32px_rgba(0,0,0,0.2)];
+  }
+  .glass-header {
+    @apply bg-slate-900/40 backdrop-blur-md border-b border-white/10 rounded-3xl;
+  }
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-primary to-accent;
+  }
+  .key-white {
+    width: 60px;
+    height: 250px;
+    background: linear-gradient(to bottom, #fff 0%, #f4f4f4 100%);
+    border: 1px solid #ccc;
+    color: #333;
+    z-index: 1;
+    margin: 0 1px;
+    box-shadow: 0 4px 4px rgba(0,0,0,0.2);
+    transition: all 0.1s ease;
+  }
+  .key-white.active {
+    background: #e2e8f0;
+    transform: translateY(2px);
+    box-shadow: 0 2px 2px rgba(0,0,0,0.2);
+  }
+  .key-black {
+    width: 40px;
+    height: 160px;
+    background: linear-gradient(to bottom, #333 0%, #000 100%);
+    border: 1px solid #000;
+    color: white;
+    z-index: 2;
+    margin: 0 -20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+    transition: all 0.1s ease;
+  }
+  .key-black.active {
+    background: linear-gradient(to bottom, #222 0%, #000 100%);
+    transform: translateY(2px) scaleX(0.98);
+    box-shadow: 0 2px 3px rgba(0,0,0,0.5);
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

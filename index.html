@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Music - Interactive Piano</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="glass-header">
+            <h1 class="gradient-text">Melody Master</h1>
+            <p>Learn chords, scales, and play along.</p>
+        </header>
+
+        <main>
+            <section class="controls-section glass-panel">
+                 <div class="control-group">
+                    <label for="instrument-select">Instrument</label>
+                    <select id="instrument-select" class="custom-select">
+                        <option value="piano">Grand Piano</option>
+                        <option value="synth">Synthesizer</option>
+                        <option value="guitar">Acoustic Guitar</option>
+                        <option value="violin">Violin</option>
+                        <option value="veena">Veena</option>
+                    </select>
+                </div>
+                 <div class="control-group toggle-labels">
+                    <span class="label-text">Show Keys</span>
+                    <label class="switch">
+                        <input type="checkbox" id="keys-toggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="piano-container wrapper">
+               <ul class="piano">
+                    <!-- White Keys -->
+                    <li class="key white" data-note="C4"><span>A</span></li>
+                    <li class="key black" data-note="Db4"><span>W</span></li>
+                    <li class="key white" data-note="D4"><span>S</span></li>
+                    <li class="key black" data-note="Eb4"><span>E</span></li>
+                    <li class="key white" data-note="E4"><span>D</span></li>
+                    <li class="key white" data-note="F4"><span>F</span></li>
+                    <li class="key black" data-note="Gb4"><span>T</span></li>
+                    <li class="key white" data-note="G4"><span>G</span></li>
+                    <li class="key black" data-note="Ab4"><span>Y</span></li>
+                    <li class="key white" data-note="A4"><span>H</span></li>
+                    <li class="key black" data-note="Bb4"><span>U</span></li>
+                    <li class="key white" data-note="B4"><span>J</span></li>
+                    <li class="key white" data-note="C5"><span>K</span></li>
+               </ul>
+            </section>
+            
+            <section class="theory-section glass-panel">
+                <h2>Quick References</h2>
+                <div class="theory-cards">
+                    <div class="theory-card">
+                        <h3>C Major Scale</h3>
+                        <p class="notes">C - D - E - F - G - A - B</p>
+                        <p class="desc">The foundation of western music, containing only natural notes (white keys).</p>
+                    </div>
+                     <div class="theory-card">
+                        <h3>Common Chords</h3>
+                        <ul>
+                            <li><strong>C Major:</strong> C - E - G</li>
+                            <li><strong>G Major:</strong> G - B - D</li>
+                            <li><strong>A Minor:</strong> A - C - E</li>
+                            <li><strong>F Major:</strong> F - A - C</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Learn Music. Interactive Web app.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
