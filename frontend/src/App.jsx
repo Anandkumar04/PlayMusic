@@ -3,13 +3,27 @@ import { Settings2, Music } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Piano from './components/Piano';
 import { useAudio } from './hooks/useAudio';
+import { fetchAPI } from './api';
+import { useEffect } from 'react';
 import './App.css';
 
 function App() {
   const [instrument, setInstrument] = useState('piano');
   const [showLabels, setShowLabels] = useState(true);
+  const [backendStatus, setBackendStatus] = useState('Checking...');
   
   const { playNote, stopNote, activeNotes } = useAudio(instrument);
+
+  useEffect(() => {
+    // Check if the deployed backend is reachable
+    fetchAPI('/api/health')
+      .then(data => {
+        if (data && data.status === 'OK') {
+          setBackendStatus('Connected to Backend');
+        }
+      })
+      .catch(() => setBackendStatus('Backend Unreachable'));
+  }, []);
 
   return (
     <div className="w-full max-w-6xl mx-auto p-4 md:p-8 flex flex-col gap-8 md:gap-12 relative z-10 overflow-hidden">
@@ -101,8 +115,12 @@ function App() {
         </section>
       </main>
 
-      <footer className="text-center text-slate-500 text-sm py-4">
+      <footer className="flex flex-col sm:flex-row justify-between items-center text-slate-500 text-sm py-4 border-t border-white/5 mt-8">
         <p>&copy; 2024 Melody Master. Premium Web application.</p>
+        <div className="flex items-center gap-2 mt-2 sm:mt-0">
+          <span className={`w-2 h-2 rounded-full ${backendStatus === 'Connected to Backend' ? 'bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]' : 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.6)]'}`}></span>
+          <span>{backendStatus}</span>
+        </div>
       </footer>
     </div>
   );
